@@ -1,0 +1,241 @@
+\documentclass[a4paper,10pt,twocolumn]{article}
+
+% Compatibilidade com pdfLaTeX (Overleaf) e XeLaTeX / Tectonic
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \usepackage{helvet}
+\else
+  \usepackage{fontspec}
+\fi
+
+\usepackage[brazil]{babel}
+\usepackage[top=2.0cm,bottom=2.2cm,left=1.7cm,right=1.7cm,columnsep=0.65cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{flushend}
+\usepackage[hidelinks]{hyperref}
+
+% Paleta discreta inspirada na Nature / Scientific Reports
+\definecolor{natureblue}{HTML}{1B365D}
+\definecolor{naturegray}{HTML}{4A5568}
+\definecolor{rulegray}{HTML}{CBD5E0}
+\definecolor{abstractbg}{HTML}{F7FAFC}
+
+% Tipografia de seções no estilo Scientific Reports
+\titleformat{\section}
+  {\sffamily\large\bfseries\color{natureblue}}
+  {}
+  {0pt}
+  {}
+  [\vspace{1pt}\color{rulegray}\titlerule]
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+
+\titleformat{\subsection}
+  {\sffamily\normalsize\bfseries\color{black}}
+  {}
+  {0pt}
+  {}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+% Legendas no estilo Nature (rótulo em negrito)
+\captionsetup{
+  font=small,
+  labelfont={bf,sf},
+  labelsep=period,
+  justification=justified
+}
+
+% Cabeçalho e rodapé discretos
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{naturegray}Aut\^omatos Celulares --- Simula\c{c}\~ao de Inc\^endios Florestais}
+\fancyhead[R]{\footnotesize\sffamily\color{naturegray}R. Batista (UFRPE)}
+\fancyfoot[C]{\footnotesize\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+
+\fancypagestyle{firstpage}{
+  \fancyhf{}
+  \fancyhead[L]{\footnotesize\sffamily\bfseries\color{natureblue}ARTIGO CIENT\'IFICO \quad|\quad \normalfont\color{naturegray}MODELO SCIENTIFIC REPORTS}
+  \fancyhead[R]{\footnotesize\sffamily\color{naturegray}Sistemas de Informa\c{c}\~ao --- UFRPE}
+  \fancyfoot[C]{\footnotesize\sffamily\thepage}
+  \renewcommand{\headrulewidth}{0.8pt}
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{natureblue}\leaders\hrule height \headrulewidth\hfill}}
+}
+
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+
+\begin{document}
+\thispagestyle{firstpage}
+
+% Bloco de título, autoria e resumo em coluna única (padrão Scientific Reports)
+\twocolumn[
+  \begin{@twocolumnfalse}
+    \vspace*{2pt}
+    {\raggedright\sffamily\LARGE\bfseries\color{black}
+      Modelagem e Simula\c{c}\~ao Estoc\'astica da Propaga\c{c}\~ao de Inc\^endios Florestais por Meio de Aut\^omatos Celulares Bidimensionais\par}
+    \vspace{8pt}
+    {\sffamily\large\bfseries Ryan Batista\textsuperscript{1}\par}
+    \vspace{3pt}
+    {\sffamily\small\color{naturegray}
+      \textsuperscript{1}Bacharelado em Sistemas de Informa\c{c}\~ao, Universidade Federal Rural de Pernambuco (UFRPE), Recife, PE, Brasil.\par}
+    \vspace{10pt}
+    \noindent\colorbox{abstractbg}{%
+      \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+        \vspace{4pt}
+        {\sffamily\bfseries\color{natureblue}Resumo}\\[3pt]
+        \small
+        Inc\^endios florestais constituem fen\^omenos espa\c{c}o-temporais complexos nos quais intera\c{c}\~oes locais simples podem originar din\^amicas globais n\~ao lineares. Este trabalho apresenta o desenvolvimento, a valida\c{c}\~ao e a an\'alise experimental de um simulador de propaga\c{c}\~ao de inc\^endios florestais baseado em um aut\^omato celular bidimensional probabil\'istico, implementado em Python com NumPy e Matplotlib. O modelo representa uma floresta homog\^enea de $50 \times 50$ c\'elulas ($2.500$ \'arvores), cada uma assumindo tr\^es estados discretos --- saud\'avel ($0$), em chamas ($1$) ou queimada ($2$) --- com atualiza\c{c}\~ao s\'incrona, vizinhan\c{c}a de Moore (oito vizinhos) e condi\c{c}\~ao de contorno fixa. A igni\c{c}\~ao inicia-se no centro da grade e propaga-se a c\'elulas saud\'aveis adjacentes com probabilidade configur\'avel $p \in [0, 1]$. Para avaliar a sensibilidade do sistema, executaram-se $30$ simula\c{c}\~oes independentes para cada valor de $p$ entre $10\%$ e $100\%$ ($300$ execu\c{c}\~oes no total). Os resultados evidenciam uma transi\c{c}\~ao de fase acentuada pr\'oxima a $p = 30\%$: abaixo de $20\%$, o inc\^endio extingue-se localmente ($< 1\%$ da \'area); em $30\%$, observa-se m\'axima variabilidade ($45{,}8\% \pm 23{,}5\%$ de \'area queimada) e pico de dura\c{c}\~ao ($70{,}5 \pm 34{,}8$ gera\c{c}\~oes); acima de $40\%$, o fogo consome mais de $87\%$ da floresta, convergindo em $p = 100\%$ para $100\%$ da \'area em exatamente $26$ gera\c{c}\~oes. Os resultados confirmam a adequa\c{c}\~ao dos aut\^omatos celulares como ferramenta computacional did\'atica e reprodut\'ivel para o estudo de fen\^omenos de percola\c{c}\~ao e propaga\c{c}\~ao espacial.\\[4pt]
+        \textbf{Palavras-chave:} aut\^omatos celulares; inc\^endios florestais; vizinhan\c{c}a de Moore; transi\c{c}\~ao de fase; simula\c{c}\~ao computacional.
+        \vspace{4pt}
+      }%
+    }
+    \vspace{14pt}
+  \end{@twocolumnfalse}
+]
+
+\section*{Introdu\c{c}\~ao}
+
+A compreens\~ao da din\^amica de propaga\c{c}\~ao de inc\^endios florestais representa um desafio relevante tanto do ponto de vista ambiental quanto computacional, uma vez que pequenos focos iniciais podem evoluir rapidamente para eventos de grande escala dependendo das condi\c{c}\~oes locais de conectividade e inflamabilidade. Embora modelos f\'isicos completos incorporem vari\'aveis meteorol\'ogicas, relevo e heterogeneidade da biomassa, modelos computacionais simplificados desempenham um papel essencial na investiga\c{c}\~ao dos mecanismos fundamentais de propaga\c{c}\~ao espacial e no ensino de sistemas complexos.
+
+Nesse contexto, os aut\^omatos celulares (AC) --- originalmente propostos por von Neumann\textsuperscript{1} e amplamente estudados por Wolfram\textsuperscript{2} --- oferecem um arcabou\c{c}o matem\'atico discreto no tempo e no espa\c{c}o capaz de gerar comportamentos emergentes a partir de regras locais simples. Na literatura cl\'assica, modelos de inc\^endio florestal baseados em AC foram explorados para investigar criticalidade auto-organizada\textsuperscript{3,4} e padr\~oes de propaga\c{c}\~ao bidimensional em grades regulares\textsuperscript{5}. Uma caracter\'istica particularmente not\'avel desses modelos probabil\'isticos \'e a ocorr\^encia de limiares cr\'iticos (transi\c{c}\~oes de fase), nos quais pequenas varia\c{c}\~oes em um par\^ametro local alteram drasticamente a fra\c{c}\~ao global da \'area afetada.
+
+O objetivo deste trabalho \'e desenvolver um simulador funcional, transparente e computacionalmente enxuto de propaga\c{c}\~ao de inc\^endios florestais utilizando aut\^omatos celulares probabil\'isticos, bem como analisar quantitativamente como a probabilidade de propaga\c{c}\~ao afeta a extens\~ao final do dano, a dura\c{c}\~ao do inc\^endio e o pico simult\^aneo de \'arvores em chamas. Em conson\^ancia com o car\'ater acad\^emico da proposta, o modelo foi mantido deliberadamente livre de vari\'aveis f\'isicas auxiliares (como vento, relevo e umidade), priorizando clareza formal, reprodutibilidade experimental e verifica\c{c}\~ao automatizada das regras de transi\c{c}\~ao.
+
+\section*{Metodologia}
+
+\subsection*{Formula\c{c}\~ao formal do aut\^omato celular}
+
+O simulador implementa um aut\^omato celular bidimensional estoc\'astico definido pela qu\'adrupla $A = (L, S, N, f)$, descrita a seguir:
+
+\begin{itemize}
+  \item \textbf{Grade espacial ($L$):} matriz bidimensional finita de dimens\~oes $50 \times 50$ c\'elulas, totalizando $2.500$ \'arvores, indexadas por pares $(i, j)$ com $0 \le i < 50$ e $0 \le j < 50$. Adotou-se \emph{condi\c{c}\~ao de contorno fixa} (n\~ao peri\'odica): c\'elulas fora dos limites da grade s\~ao desconsideradas, impedindo que o fogo atravesse artificialmente de uma borda para a borda oposta.
+  \item \textbf{Conjunto de estados ($S$):} espa\c{c}o discreto finito composto por tr\^es estados inteiros (\texttt{np.int8}): $0$ (\emph{\'arvore saud\'avel}), $1$ (\emph{\'arvore em chamas}) e $2$ (\emph{\'arvore queimada}).
+  \item \textbf{Vizinhan\c{c}a ($N$):} adotou-se a \emph{vizinhan\c{c}a de Moore} de raio $1$, composta pelas oito c\'elulas adjacentes (quatro ortogonais e quatro diagonais) em torno de $(i, j)$:
+  \begin{equation}
+    \begin{aligned}
+      N(i, j) = \bigl\{\, &(i + \Delta i,\, j + \Delta j) \in L \;\big|\; \\
+      &\Delta i, \Delta j \in \{-1, 0, 1\},\; (\Delta i, \Delta j) \neq (0, 0) \,\bigr\}
+    \end{aligned}
+  \end{equation}
+  \item \textbf{Fun\c{c}\~ao de transi\c{c}\~ao s\'incrona ($f$):} a cada gera\c{c}\~ao discreta $t \to t + 1$, todos os novos estados s\~ao calculados exclusivamente a partir da configura\c{c}\~ao no instante $t$ e gravados em uma matriz distinta (\texttt{nova\_grade}), garantindo \emph{atualiza\c{c}\~ao s\'incrona}:
+  \begin{enumerate}
+    \item Se $s_t(i, j) = 1$, ent\~ao $s_{t+1}(i, j) = 2$;
+    \item Se $s_t(i, j) = 2$, ent\~ao $s_{t+1}(i, j) = 2$ (estado absorvente);
+    \item Se $s_t(i, j) = 0$ e $\exists (u, v) \in N(i, j)$ tal que $s_t(u, v) = 1$, ent\~ao $s_{t+1}(i, j) = 1$ com probabilidade $p \in [0, 1]$, e $0$ com probabilidade $1 - p$;
+    \item Se $s_t(i, j) = 0$ e nenhum vizinho em $N(i, j)$ est\'a em chamas, ent\~ao $s_{t+1}(i, j) = 0$.
+  \end{enumerate}
+\end{itemize}
+
+Cabe destacar uma escolha metodol\'ogica importante na Regra~3: a probabilidade $p$ \'e aplicada uma \'unica vez por c\'elula saud\'avel que possua ao menos um vizinho em chamas, em conformidade direta com a defini\c{c}\~ao operacional adotada neste estudo, em vez de modelar tentativas independentes acumuladas por quantidade $k$ de vizinhos ($1 - (1 - p)^k$).
+
+\subsection*{Inicializa\c{c}\~ao, implementa\c{c}\~ao e protocolo experimental}
+
+Na gera\c{c}\~ao inicial ($t = 0$), todas as c\'elulas iniciam no estado $0$, exceto a c\'elula central $(25, 25)$, inicializada no estado $1$. A simula\c{c}\~ao avan\c{c}a gera\c{c}\~ao a gera\c{c}\~ao e encerra-se quando n\~ao restam \'arvores em chamas ou quando se atinge o limite m\'aximo configurado (\texttt{max\_geracoes}).
+
+O software foi implementado em Python~3.11.6, utilizando exclusivamente NumPy\textsuperscript{6} (2.4.6) para manipula\c{c}\~ao da matriz e gera\c{c}\~ao reprodut\'ivel de n\'umeros pseudoaleat\'orios (\texttt{default\_rng}), e Matplotlib\textsuperscript{7} (3.11.2) para anima\c{c}\~ao interativa (\texttt{FuncAnimation}, com bot\~ao de repeti\c{c}\~ao) e gera\c{c}\~ao das figuras. A arquitetura separa claramente o n\'ucleo do aut\^omato (\texttt{src/automato.py}), a visualiza\c{c}\~ao (\texttt{src/visualizacao.py}), a interface de linha de comando (\texttt{main.py}) e o script experimental (\texttt{experimentos.py}). A corretude das regras, sincronia, condi\c{c}\~oes de borda, valida\c{c}\~oes e rein\'icio da anima\c{c}\~ao foi verificada por uma su\'ite automatizada de $16$ testes unit\'arios (\texttt{unittest}), executada sem falhas ou alertas.
+
+Foram conduzidas duas frentes experimentais na grade $50 \times 50$ com foco inicial unit\'ario ($1 \times 1$) e limite de $500$ gera\c{c}\~oes: (i) um estudo de caso detalhado com $p = 70\%$ e semente fixa $42$; e (ii) uma an\'alise de sensibilidade variando $p$ de $10\%$ a $100\%$ em passos de $10\%$, com $30$ repeti\c{c}\~oes independentes por cen\'ario (sementes $0$ a $29$, totalizando $300$ simula\c{c}\~oes), calculando m\'edia e desvio-padr\~ao amostral da \'area queimada, dura\c{c}\~ao e pico de \'arvores em chamas.
+
+\section*{Resultados e Discuss\~ao}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../resultados/evolucao_espacial.png}
+  \caption{Evolu\c{c}\~ao espacial do inc\^endio na grade $50 \times 50$ para $p = 70\%$ (\texttt{semente = 42}) nas gera\c{c}\~oes $0$, $10$, $20$ e $31$ (extin\c{c}\~ao). Verde indica \'arvores saud\'aveis (S), laranja-avermelhado indica \'arvores em chamas (C) e cinza escuro indica \'arvores queimadas (Q).}
+  \label{fig:espacial}
+\end{figure*}
+
+\subsection*{Din\^amica espa\c{c}o-temporal para $p = 70\%$}
+
+A Figura~\ref{fig:espacial} apresenta quatro instantes da evolu\c{c}\~ao espacial para $p = 70\%$ (\texttt{semente = 42}). Partindo de uma \'unica c\'elula incendiada no centro (gera\c{c}\~ao $0$), o fogo propaga-se radialmente formando uma frente aproximadamente quadrada --- reflexo direto da geometria da vizinhan\c{c}a de Moore, na qual deslocamentos diagonais e ortogonais ocorrem \`a mesma velocidade unit\'aria por gera\c{c}\~ao.
+
+\`A medida que a frente avan\c{c}a (gera\c{c}\~oes $10$ e $20$), o interior da regi\~ao percorrida permanece composto por c\'elulas queimadas e pequenas ilhas isoladas de \'arvores saud\'aveis que, por efeito estoc\'astico, n\~ao se incendiaram na passagem da frente e ficaram posteriormente cercadas por c\'elulas queimadas. Na gera\c{c}\~ao $31$, o inc\^endio se extingue com $2.458$ \'arvores queimadas ($98{,}32\%$) e $42$ \'arvores saud\'aveis remanescentes ($1{,}68\%$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{../resultados/curvas_estados.png}
+  \caption{Evolu\c{c}\~ao temporal da quantidade de \'arvores saud\'aveis, em chamas e queimadas ao longo das $31$ gera\c{c}\~oes da simula\c{c}\~ao de refer\^encia ($p = 70\%$, \texttt{semente = 42}).}
+  \label{fig:curvas}
+\end{figure}
+
+A Figura~\ref{fig:curvas} detalha a trajet\'oria temporal dos tr\^es estados nessa mesma execu\c{c}\~ao. Observa-se o formato sigmoidal cl\'assico (curva em S) para o ac\'umulo de \'arvores queimadas, simetricamente espelhado pelo decaimento das \'arvores saud\'aveis. A curva de \'arvores em chamas cresce de forma aproximadamente linear enquanto o per\'imetro da frente se expande dentro da floresta, atingindo seu pico por volta da gera\c{c}\~ao $24$ --- momento imediatamente anterior ao contato amplo da frente de fogo com as bordas fixas da grade --- e decai rapidamente at\'e zero na gera\c{c}\~ao $31$.
+
+\subsection*{Sensibilidade \`a probabilidade e transi\c{c}\~ao de fase}
+
+Os resultados agregados das $300$ execu\c{c}\~oes est\~ao sintetizados na Tabela~\ref{tab:experimentos} e ilustrados na Figura~\ref{fig:impacto}.
+
+\begin{table*}[t]
+  \centering
+  \caption{Estat\'isticas agregadas (m\'edia $\pm$ desvio-padr\~ao em $30$ execu\c{c}\~oes independentes por cen\'ario, grade $50 \times 50$, foco inicial central $1 \times 1$).}
+  \label{tab:experimentos}
+  \small
+  \begin{tabular}{rrrr}
+    \toprule
+    \textbf{Probabilidade ($p$)} & \textbf{\'Area queimada (\%)} & \textbf{Dura\c{c}\~ao (gera\c{c}\~oes)} & \textbf{Pico de \'arvores em chamas} \\
+    \midrule
+    10\% & $0{,}1 \pm 0{,}1$ & $2{,}5 \pm 1{,}6$ & $1{,}5 \pm 0{,}6$ \\
+    20\% & $0{,}6 \pm 0{,}8$ & $7{,}0 \pm 5{,}7$ & $3{,}2 \pm 2{,}0$ \\
+    \textbf{30\%} & $\mathbf{45{,}8 \pm 23{,}5}$ & $\mathbf{70{,}5 \pm 34{,}8}$ & $\mathbf{37{,}3 \pm 18{,}6}$ \\
+    40\% & $87{,}9 \pm 1{,}4$ & $46{,}9 \pm 3{,}3$ & $111{,}9 \pm 8{,}3$ \\
+    50\% & $93{,}9 \pm 0{,}5$ & $38{,}3 \pm 1{,}9$ & $144{,}6 \pm 9{,}9$ \\
+    60\% & $96{,}8 \pm 0{,}4$ & $34{,}2 \pm 1{,}2$ & $165{,}9 \pm 8{,}1$ \\
+    70\% & $98{,}4 \pm 0{,}2$ & $31{,}5 \pm 0{,}9$ & $178{,}4 \pm 6{,}6$ \\
+    80\% & $99{,}3 \pm 0{,}2$ & $29{,}4 \pm 0{,}8$ & $186{,}6 \pm 7{,}3$ \\
+    90\% & $99{,}9 \pm 0{,}1$ & $28{,}1 \pm 0{,}4$ & $192{,}0 \pm 5{,}6$ \\
+    100\% & $100{,}0 \pm 0{,}0$ & $26{,}0 \pm 0{,}0$ & $192{,}0 \pm 0{,}0$ \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../resultados/impacto_probabilidade.png}
+  \caption{Impacto da probabilidade de propaga\c{c}\~ao ($p$) sobre (esquerda) a porcentagem m\'edia de \'area queimada e (direita) a dura\c{c}\~ao m\'edia do inc\^endio at\'e a extin\c{c}\~ao, com barras de erro representando $\pm 1$ desvio-padr\~ao em $30$ execu\c{c}\~oes independentes.}
+  \label{fig:impacto}
+\end{figure*}
+
+A an\'alise conjunta da Tabela~\ref{tab:experimentos} e da Figura~\ref{fig:impacto} revela tr\^es regimes din\^amicos bem definidos:
+
+\begin{enumerate}
+  \item \textbf{Regime subcr\'itico ($p \le 20\%$):} a probabilidade de cont\'agio \'e insuficiente para sustentar a frente de fogo. O inc\^endio extingue-se rapidamente nas imedia\c{c}\~oes do foco inicial, queimando em m\'edia apenas $0{,}1\%$ ($p = 10\%$) e $0{,}6\%$ ($p = 20\%$) da floresta em menos de $8$ gera\c{c}\~oes.
+  \item \textbf{Regi\~ao cr\'itica / transi\c{c}\~ao de fase ($p \approx 30\%$):} ocorre mudan\c{c}a abrupta no comportamento macrosc\'opico do sistema. A fra\c{c}\~ao queimada salta de $0{,}6\%$ para $45{,}8\%$, acompanhada de elevada dispers\~ao estat\'istica ($\pm 23{,}5\%$), reflexo da coexist\^encia de execu\c{c}\~oes que se extinguem precocemente com outras que conseguem percolar pela floresta. Simultaneamente, a dura\c{c}\~ao m\'edia atinge seu valor m\'aximo ($70{,}5 \pm 34{,}8$ gera\c{c}\~oes): nesse limiar, o fogo sobrevive por caminhos estreitos e irregulares, avan\c{c}ando lentamente por m\'ultiplas gera\c{c}\~oes antes de se extinguir.
+  \item \textbf{Regime supercr\'itico ($p \ge 40\%$):} o inc\^endio torna-se altamente previs\'ivel e abrangente, superando $87{,}9\%$ de \'area queimada j\'a em $p = 40\%$ e ultrapassando $98\%$ a partir de $p = 70\%$, com desvios-padr\~ao cada vez menores. Conforme $p$ cresce, a dura\c{c}\~ao cai monotonicamente porque a frente de fogo avan\c{c}a com menos falhas locais.
+\end{enumerate}
+
+No caso limite determin\'istico ($p = 100\%$), todas as $30$ execu\c{c}\~oes apresentam vari\^ancia nula, consumindo exatamente $100\%$ da grade em $26$ gera\c{c}\~oes. Esse resultado possui explica\c{c}\~ao anal\'itica exata: sob a vizinhan\c{c}a de Moore, a dist\^ancia m\'inima em gera\c{c}\~oes entre duas c\'elulas \'e dada pela dist\^ancia de Chebyshev, $d_\infty = \max(|i_1 - i_2|, |j_1 - j_2|)$. Como o foco inicia-se em $(25, 25)$ em uma grade $50 \times 50$, a c\'elula mais distante localiza-se no canto $(0, 0)$ a $d_\infty = 25$ passos; somando-se $1$ gera\c{c}\~ao adicional para que as \'ultimas \'arvores em chamas transitem para o estado queimado, obt\^em-se exatamente $26$ gera\c{c}\~oes.
+
+\subsection*{Limita\c{c}\~oes do modelo e trabalhos futuros}
+
+Por decis\~ao expl\'icita de escopo, o modelo adota uma floresta homog\^enea e est\'atica, desconsiderando vento direcional, topografia, varia\c{c}\~oes de umidade, heterogeneidade de esp\'ecies vegetais e regenera\c{c}\~ao da vegeta\c{c}\~ao. Tais simplifica\c{c}\~oes impedem o uso direto do simulador para previs\~ao operacional de inc\^endios reais, mas constituem justamente a for\c{c}a anal\'itica deste trabalho ao isolar o efeito puro da probabilidade local de cont\'agio sobre a din\^amica global. Em extens\~oes futuras, o n\'ucleo modular implementado pode ser expandido para incorporar probabilidades anisotr\'opicas (simulando vento), barreiras n\~ao inflam\'aveis (aceiros e rios) ou densidades iniciais parciais de vegeta\c{c}\~ao.
+
+\section*{Conclus\~ao}
+
+Este trabalho demonstrou que um aut\^omato celular bidimensional simples, regido por tr\^es estados discretos, vizinhan\c{c}a de Moore, atualiza\c{c}\~ao s\'incrona e um \'unico par\^ametro probabil\'istico $p$, \'e suficiente para reproduzir propriedades qualitativas e quantitativas fundamentais de processos de propaga\c{c}\~ao espacial. Os experimentos sistem\'aticos revelaram de forma clara a exist\^encia de um limiar cr\'itico pr\'oximo a $p = 30\%$, caracterizado por transi\c{c}\~ao abrupta na \'area queimada, m\'axima vari\^ancia estat\'istica e pico na dura\c{c}\~ao do inc\^endio, al\'em de converg\^encia analiticamente verific\'avel para o regime determin\'istico ($p = 100\%$). A separa\c{c}\~ao limpa entre l\'ogica do aut\^omato, visualiza\c{c}\~ao interativa em Matplotlib, testes automatizados e scripts reprodut\'iveis consolida o projeto como uma base s\'olida, compreens\'ivel e verific\'avel para o estudo de aut\^omatos celulares em Sistemas de Informa\c{c}\~ao.
+
+\section*{Disponibilidade de c\'odigo e dados}
+
+Todo o c\'odigo-fonte, a su\'ite de testes automatizados (\texttt{tests/}), o script reprodut\'ivel de experimentos (\texttt{experimentos.py}), os dados tabulares e figuras geradas (\texttt{resultados/}) e o registro integral dos prompts utilizados com intelig\^encia artificial durante o desenvolvimento (\texttt{Artigos/prompts.md}) est\~ao disponibilizados neste reposit\'orio para fins de transpar\^encia e reprodutibilidade acad\^emica.
+
+\section*{Refer\^encias}
+\begin{enumerate}\small\setlength{\itemsep}{2pt}
+  \item von Neumann, J. \textit{Theory of Self-Reproducing Automata} (ed. Burks, A. W.) (University of Illinois Press, 1966).
+  \item Wolfram, S. \textit{A New Kind of Science} (Wolfram Media, 2002).
+  \item Bak, P., Chen, K. \& Tang, C. A forest-fire model and some thoughts on turbulence. \textit{Physics Letters A} \textbf{147}, 297--300 (1990).
+  \item Drossel, B. \& Schwabl, F. Self-organized critical forest-fire model. \textit{Physical Review Letters} \textbf{69}, 1629--1632 (1992).
+  \item Karafyllidis, I. \& Thanailakis, A. A model for predicting forest fire spreading using cellular automata. \textit{Ecological Modelling} \textbf{99}, 87--97 (1997).
+  \item Harris, C. R. \textit{et al.} Array programming with NumPy. \textit{Nature} \textbf{585}, 357--362 (2020).
+  \item Hunter, J. D. Matplotlib: A 2D graphics environment. \textit{Computing in Science \& Engineering} \textbf{9}, 90--95 (2007).
+\end{enumerate}
+
+\end{document}
